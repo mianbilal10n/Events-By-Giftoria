@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --noir: #0e0b0d;
+    --noir-elevated: #171215;
+    --burgundy: #5a1428;
+    --burgundy-deep: #390b18;
+    --champagne: #e3c98f;
+    --champagne-bright: #f5e5bd;
+    --champagne-deep: #b8944f;
+    --ivory: #f7ede8;
+    --ivory-soft: #efe1da;
+    --rose-gold: #c98b7b;
+    --charcoal: #241d20;
+  }
+
+  html {
+    scroll-behavior: auto;
+    font-family: 'Jost', system-ui, -apple-system, sans-serif;
+    background-color: #0e0b0d;
+    color: #f7ede8;
+  }
+
+  body {
+    overflow-x: clip;
+    margin: 0;
+  }
+
+  /* Custom subtle dark scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0e0b0d;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(227, 201, 143, 0.3);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(227, 201, 143, 0.55);
+  }
+}
+
+.font-display {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.font-sans {
+  font-family: 'Jost', system-ui, -apple-system, sans-serif;
+}
+
+.font-urdu {
+  font-family: 'Noto Nastaliq Urdu', 'Playfair Display', serif;
+  line-height: 2.15;
+}
+
+/* Champagne metallic foil gradient text */
+.text-champagne-foil {
+  background: linear-gradient(
+    112deg,
+    #b8944f 0%,
+    #e3c98f 26%,
+    #fff4d6 48%,
+    #e3c98f 68%,
+    #c98b7b 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.animate-foil-sweep {
+  animation: foilSweep 7s linear infinite;
+}
+
+@keyframes foilSweep {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 220% 50%;
+  }
+}
+
+/* Subtle champagne hairline border & edge glow */
+.champagne-border {
+  border: 1px solid rgba(227, 201, 143, 0.24);
+}
+
+.champagne-glass {
+  background: rgba(14, 11, 13, 0.68);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(227, 201, 143, 0.22);
+  box-shadow:
+    inset 0 1px 0 0 rgba(245, 229, 189, 0.16),
+    0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+/* Subtle film grain overlay */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.65'/%3E%3C/svg%3E");
+  opacity: 0.032;
+  pointer-events: none;
+}
+
+/* Mughal pointed arch mask */
+.mughal-arch-mask {
+  border-top-left-radius: 50% 34%;
+  border-top-right-radius: 50% 34%;
+}
+
+/* Outlined display typography for marquee & footer */
+.text-stroke-champagne {
+  -webkit-text-stroke: 1px rgba(227, 201, 143, 0.45);
+  color: transparent;
+}
+
+.text-stroke-champagne-strong {
+  -webkit-text-stroke: 1.5px rgba(227, 201, 143, 0.55);
+  color: transparent;
+}
+
+/* Infinite marquee animation */
+@keyframes marqueeTrack {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeTrack 34s linear infinite;
+}
+
+[dir='rtl'] .animate-marquee {
+  animation-direction: reverse;
+}
+
+/* WhatsApp attention bounce every 6s */
+@keyframes whatsappHop {
+  0%, 84%, 100% {
+    transform: translateY(0);
+  }
+  88% {
+    transform: translateY(-7px);
+  }
+  92% {
+    transform: translateY(0);
+  }
+  95% {
+    transform: translateY(-3px);
+  }
+}
+
+.animate-whatsapp-hop {
+  animation: whatsappHop 6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Ken Burns gentle zoom */
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.09) translate3d(-1%, -1%, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 14s ease-out forwards;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-foil-sweep,
+  .animate-marquee,
+  .animate-whatsapp-hop,
+  .animate-ken-burns {
+    animation: none !important;
+  }
+}

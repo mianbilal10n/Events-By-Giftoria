@@ -1,0 +1,6 @@
+{
+  "name": "Events By Giftoria",
+  "description": "Luxury wedding planning, mehndi, barat, walima, and bespoke celebration decor in Faisalabad, Punjab, Pakistan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
